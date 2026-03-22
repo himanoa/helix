@@ -1,0 +1,48 @@
+[[language]]
+name = "typescript"
+language-servers = ["typescript-language-server", "eslint"]
+
+[language-server.typescript-language-server.config.typescript.inlayHints]
+includeInlayVariableTypeHints = false
+includeInlayFunctionParameterTypeHints = false
+includeInlayParameterNameHints = "literals"
+
+# ESLint LSP 設定
+[language-server.eslint]
+command = "vscode-eslint-language-server"
+args = ["--stdio"]
+
+[language-server.eslint.config]
+nodePath = ""
+validate = "on"
+problems = { shortenToSingleLine = false }
+run = "onType"
+rulesCustomizations = []
+experimental = {}
+# Helix がもっと LSP 機能に対応したら、これらのオプションが役に立つかも
+# format = { enable = true }
+# codeActionsOnSave = { mode = "all", "source.fixAll.eslint" = true }
+
+[language-server.eslint.config.codeAction]
+disableRuleComment = { enable = true, location = "separateLine" }
+showDocumentation = { enable = false }
+
+[language-server.moonbit-lsp]
+
+command = "moonbit-lsp"
+
+[[language]]
+name = "moonbit"
+scope = "source.moonbit"
+injection-regex = "moonbit"
+file-types = ["mbt"]
+comment-tokens = "//"
+indent = { tab-width = 2, unit = "  " }
+language-servers = [ "moonbit-lsp" ]
+roots = ["moon.mod.json"]
+formatter = { command = "moonfmt" }
+
+
+[[grammar]]
+name = "moonbit"
+source = { git = "https://github.com/moonbitlang/tree-sitter-moonbit", rev = "main" }
